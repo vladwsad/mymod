@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "androidworldhost",
+  "version": "${version}",
+  "name": "AndroidWorldHost",
+  "description": "Keeps a dedicated Fabric server alive and pauses world ticking while no players are online.",
+  "authors": ["AndroidWorldHost"],
+  "environment": "server",
+  "entrypoints": {
+    "main": ["ru.androidworldhost.AndroidWorldHost"]
+  },
+  "mixins": [
+    "androidworldhost.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "voicechat": "*"
+  }
+}
