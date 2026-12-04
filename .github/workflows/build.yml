@@ -1,0 +1,36 @@
+
+name: Build AndroidWorldHost
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Extract project
+        run: unzip -o AndroidWorldHost-1.21.1-GitHub-Project.zip
+
+      - name: Build mod
+        working-directory: AndroidWorldHost-1.21.1
+        run: gradle build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: AndroidWorldHost-1.21.1
+          path: AndroidWorldHost-1.21.1/build/libs/*.jar
+          
